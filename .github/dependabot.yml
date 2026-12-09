@@ -8,16 +8,19 @@ updates:
     # The cooldown does not apply to security updates.
     cooldown:
       default-days: 7
+    # A major update is in no group, so it gets its own PR.
     groups:
       github-actions:
         applies-to: version-updates
         patterns: ["*"]
+        update-types: [minor, patch]
       github-actions-security:
         applies-to: security-updates
         patterns: ["*"]
 
   # The release needs a changeset when a runtime dependency changes.
   # Add a changeset to the PR before you merge it.
+  # The examples have their own yarn.lock files. Dependabot updates them in the same PRs as the root.
   - package-ecosystem: npm
     directories:
       - /
@@ -26,10 +29,16 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # A major update is in no group, so it gets its own PR.
     groups:
       npm:
         applies-to: version-updates
         patterns: ["*"]
+        update-types: [minor, patch]
       npm-security:
         applies-to: security-updates
         patterns: ["*"]
+    ignore:
+      # Keep @types/node on the oldest supported Node.js major (package.json engines).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
