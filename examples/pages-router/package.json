@@ -8,7 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "next": "^15.5.29",
+    "next": "^16.5.1",
     "next-url-state": "^1.0.9",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
@@ -20,7 +20,7 @@
     "typescript": "^5.3.3"
   },
   "resolutions": {
-    "next": "^15.5.29",
+    "next": "^16.5.1",
     "postcss": "^8.5.23"
   }
 }
