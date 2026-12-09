@@ -208,10 +208,10 @@
   dependencies:
     tslib "^2.8.0"
 
-"@types/node@^20.11.0":
-  version "20.19.37"
-  resolved "https://registry.yarnpkg.com/@types/node/-/node-20.19.37.tgz#b4fb4033408dd97becce63ec932c9ec57a9e2919"
-  integrity sha512-8kzdPJ3FsNsVIurqBs7oodNnCEVbni9yUEkaHbgptDACOPW04jimGagZ51E6+lXUwJjgnBw+hyko/lkFWCldqw==
+"@types/node@^20.19.43":
+  version "20.19.43"
+  resolved "https://registry.yarnpkg.com/@types/node/-/node-20.19.43.tgz#fcecf580ba42a0db55cf404c372c97973c376c97"
+  integrity sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==
   dependencies:
     undici-types "~6.21.0"
 
@@ -270,10 +270,10 @@ nanoid@^3.3.6:
   resolved "https://registry.yarnpkg.com/nanoid/-/nanoid-3.3.11.tgz#4f4f112cefbe303202f2199838128936266d185b"
   integrity sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==
 
-next-url-state@^1.0.0:
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/next-url-state/-/next-url-state-1.0.0.tgz#fdcb47d055048f4be58897e1e7297fa65dc5875a"
-  integrity sha512-VEtMvLvPnGOIBfcpb6z7v8fUbHltwTnRScgwU++RAfvO0twaD8Vho30eixc0HwgIkAxWRPxUn374CnChTmtdBQ==
+next-url-state@^1.0.9:
+  version "1.0.9"
+  resolved "https://registry.yarnpkg.com/next-url-state/-/next-url-state-1.0.9.tgz#376fefc28be4d177c95fca21285dc2f2215eb92d"
+  integrity sha512-ElpDvrAS/I/2tqouv4nEKkfROcB0M4THhzPQOrIMF8AeCWFyeBOvormjn75QdApt+aennOEQid9lp3/n0L76DQ==
 
 next@^15.5.15:
   version "15.5.15"
