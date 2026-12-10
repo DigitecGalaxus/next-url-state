@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "next": "^16.4.6",
-    "next-url-state": "file:../..",
+    "next-url-state": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

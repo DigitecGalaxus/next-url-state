@@ -7,29 +7,18 @@ This is a test/example application for the `next-url-state` package.
 From the root of the `next-url-state` project:
 
 ```bash
-# Quick start (Windows)
-.\test-local.bat
+# 1. Install the dependencies of the library and the examples
+pnpm install
 
-# Quick start (Mac/Linux)
-chmod +x test-local.sh
-./test-local.sh
-```
-
-Or manually:
-
-```bash
-# 1. Build the package
-npm run build
-
-# 2. Install example dependencies
-cd examples/next-app
-npm install
+# 2. Build the library, and put the build into the copy in the example
+pnpm build
+pnpm install
 
 # 3. Run the example
-npm run dev
+pnpm --filter ./examples/next-app dev
 ```
 
-Then open http://localhost:3001
+Then open http://localhost:3004
 
 ## What's Included
 
@@ -71,6 +60,5 @@ next-app/
 
 ## Notes
 
-- The example uses `file:..` to link to the parent package
-- Changes to the package require rebuilding (`npm run build` in root)
-- For live development, use `npm run dev` in the root (watch mode)
+- The example is in the pnpm workspace. It gets a copy of the library (`workspace:*` with `injectWorkspacePackages`), not a symlink, so the library uses the React and Next.js versions of the example.
+- Run `pnpm build` and then `pnpm install` in the root after each change in `src/`. The install updates the copy of the library in the example.

@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "next": "^15.5.29",
-    "next-url-state": "^1.0.9",
+    "next-url-state": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
@@ -18,9 +18,5 @@
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
     "typescript": "^5.3.3"
-  },
-  "resolutions": {
-    "next": "^15.5.29",
-    "postcss": "^8.5.23"
   }
 }

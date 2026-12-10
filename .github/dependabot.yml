@@ -18,13 +18,8 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
 
-  # The release needs a changeset when a runtime dependency changes.
-  # Add a changeset to the PR before you merge it.
-  # The examples have their own yarn.lock files. Dependabot updates them in the same PRs as the root.
   - package-ecosystem: npm
-    directories:
-      - /
-      - /examples/*
+    directory: /
     schedule:
       interval: weekly
     cooldown:

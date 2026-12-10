@@ -6,8 +6,8 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ### Prerequisites
 
-- Node.js >= 16.0.0
-- npm, yarn, or pnpm
+- Node.js >= 22
+- pnpm (the version is in the `packageManager` field of `package.json`). Run `corepack enable` to get it.
 
 ### Setup
 
@@ -21,13 +21,13 @@ cd next-url-state
 2. Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 3. Run the development build
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 ## Development Workflow
@@ -36,12 +36,12 @@ npm run dev
 
 | Script | Description |
 |---|---|
-| `npm run build` | Build the library with tsup |
-| `npm run dev` | Build in watch mode for development |
-| `npm run lint` | Lint source files with ESLint |
-| `npm run typecheck` | Run TypeScript type checking |
-| `npm test` | Run tests in watch mode |
-| `npm run test:ci` | Run tests once with coverage |
+| `pnpm build` | Build the library with tsup |
+| `pnpm dev` | Build in watch mode for development |
+| `pnpm lint` | Lint source files with ESLint |
+| `pnpm typecheck` | Run TypeScript type checking |
+| `pnpm test` | Run tests in watch mode |
+| `pnpm test:ci` | Run tests once with coverage |
 
 ### Project Structure
 
@@ -76,17 +76,18 @@ git checkout -b feature/my-feature
 4. Run the full check suite before committing
 
 ```bash
-npm run lint && npm run typecheck && npm run test:ci
+pnpm lint && pnpm typecheck && pnpm test:ci
 ```
 
 ## Pull Requests
 
 ### Before Submitting
 
-- Ensure all tests pass (`npm run test:ci`)
-- Ensure type checking passes (`npm run typecheck`)
-- Ensure linting passes (`npm run lint`)
+- Ensure all tests pass (`pnpm test:ci`)
+- Ensure type checking passes (`pnpm typecheck`)
+- Ensure linting passes (`pnpm lint`)
 - Update documentation if your change affects the public API
+- Run `pnpm changeset` to add a changeset if your change affects the published package
 - Keep PRs focused on a single concern
 
 ### PR Guidelines

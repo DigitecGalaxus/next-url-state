@@ -1,0 +1,17 @@
+packages:
+  - .
+  - examples/*
+
+# The examples get a copy of the root package, not a symlink. The copy uses the
+# react and next versions of the example, so each example has only one React.
+# `pnpm install` makes the copy. Run it again after `pnpm build` to update the copy.
+injectWorkspacePackages: true
+
+overrides:
+  # Next.js 15 pins postcss to 8.4.31, which has known vulnerabilities.
+  "postcss@<8.5.23": "^8.5.23"
+
+# The packages work without their install scripts (prebuilt binaries come from optional dependencies).
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - esbuild
