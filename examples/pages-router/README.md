@@ -7,24 +7,22 @@ This example demonstrates `next-url-state` using the **Next.js Pages Router** (`
 From the root of the `next-url-state` project:
 
 ```bash
-# 1. Build and pack the package
-yarn build
-yarn pack --filename next-url-state-local-v2.tgz
+# 1. Install the dependencies of the library and the examples
+pnpm install
 
-# 2. Install example dependencies (clean install required)
-cd examples/pages-router
-rm -rf node_modules .next yarn.lock
-yarn
+# 2. Build the library, and put the build into the copy in the example
+pnpm build
+pnpm install
 
 # 3. Run the example
-yarn dev
+pnpm --filter ./examples/pages-router dev
 ```
 
 Then open http://localhost:3005
 
 ## Updating After Library Changes
 
-Whenever you change the library source, repeat steps 1 and 2 above. Yarn caches tarballs aggressively — the full clean is required to pick up changes.
+Run `pnpm build` and then `pnpm install` in the root after each change in `src/`. The install updates the copy of the library in the example. Restart the example to see the change.
 
 ## What's Included
 
@@ -54,5 +52,5 @@ pages-router/
 
 ## Notes
 
-- The example installs from a local tarball (`next-url-state-local-v2.tgz`) to avoid yarn caching issues with `file:` dependencies
+- The example is in the pnpm workspace. It gets a copy of the library (`workspace:*` with `injectWorkspacePackages`), not a symlink, so the library uses the React and Next.js versions of the example.
 - Runs on port 3005 to avoid conflicts with the App Router example (port 3004)
