@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- beab334: Require Node.js 22 or later.
+
+### Patch Changes
+
+- beab334: Update dependencies
+
 ## 1.0.9
 
 ### Patch Changes
