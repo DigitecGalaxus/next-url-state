@@ -1,33 +1,30 @@
-/**
- * @jest-environment jsdom
- */
-import { describe, it, expect, jest, beforeEach, afterEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { createFallbackAdapter } from '../routerAdapters';
 
 describe('createFallbackAdapter', () => {
-  let mockPushState: jest.Mock;
-  let mockReplaceState: jest.Mock;
+  let mockPushState: Mock;
+  let mockReplaceState: Mock;
 
   // The fallback must preserve the current history.state (Next.js keeps its
   // __N/key/idx bookkeeping there) rather than clobbering it with {}.
   const historyState = { __N: true, key: 'seed', idx: 2 };
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    mockPushState = jest.fn();
-    mockReplaceState = jest.fn();
+    vi.clearAllMocks();
+    mockPushState = vi.fn();
+    mockReplaceState = vi.fn();
 
     // Seed history.state with the real API before mocking it, so the adapter
     // reads back a non-trivial state to forward.
     window.history.replaceState(historyState, '', window.location.href);
 
     // Mock history methods
-    jest.spyOn(window.history, 'pushState').mockImplementation(mockPushState);
-    jest.spyOn(window.history, 'replaceState').mockImplementation(mockReplaceState);
+    vi.spyOn(window.history, 'pushState').mockImplementation(mockPushState);
+    vi.spyOn(window.history, 'replaceState').mockImplementation(mockReplaceState);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('should return type "fallback"', () => {
@@ -111,7 +108,7 @@ describe('createFallbackAdapter', () => {
       await adapter.updateUrl('push', { foo: 'bar' }, '/test', '', true);
       expect(mockPushState).toHaveBeenCalledWith(historyState, '', '/test?foo=bar');
 
-      jest.clearAllMocks();
+      vi.clearAllMocks();
 
       await adapter.updateUrl('push', { foo: 'bar' }, '/test', '', false);
       expect(mockPushState).toHaveBeenCalledWith(historyState, '', '/test?foo=bar');
@@ -135,9 +132,9 @@ describe('createFallbackAdapter', () => {
       // The App Router's pushState/replaceState patch skips its router sync when
       // the passed state already carries __NA — forwarding it would change the
       // address bar while leaving the router on the old URL.
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       window.history.replaceState({ __NA: true }, '', window.location.href);
-      jest.spyOn(window.history, 'pushState').mockImplementation(mockPushState);
+      vi.spyOn(window.history, 'pushState').mockImplementation(mockPushState);
 
       const adapter = createFallbackAdapter();
       await adapter.updateUrl('push', { foo: 'bar' }, '/test', '', false);

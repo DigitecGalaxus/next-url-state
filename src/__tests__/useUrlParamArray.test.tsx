@@ -1,22 +1,22 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useUrlParamArray } from '../useUrlParamArray';
 import { UrlParamsProvider } from '../UrlParamsContext';
 import React from 'react';
 
-jest.mock('next/router', () => ({
+vi.mock('next/router', () => ({
   useRouter: () => ({
     isReady: true,
     asPath: '/?tag=react&tag=nextjs&tag=typescript',
-    push: jest.fn<() => Promise<boolean>>().mockResolvedValue(true),
-    replace: jest.fn<() => Promise<boolean>>().mockResolvedValue(true),
+    push: vi.fn<() => Promise<boolean>>().mockResolvedValue(true),
+    replace: vi.fn<() => Promise<boolean>>().mockResolvedValue(true),
   }),
 }));
 
-jest.mock('next/navigation', () => ({
-  usePathname: jest.fn().mockReturnValue('/'),
-  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams()),
-  useRouter: jest.fn().mockReturnValue({}),
+vi.mock('next/navigation', () => ({
+  usePathname: vi.fn().mockReturnValue('/'),
+  useSearchParams: vi.fn().mockReturnValue(new URLSearchParams()),
+  useRouter: vi.fn().mockReturnValue({}),
 }));
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
@@ -25,7 +25,7 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 
 describe('useUrlParamArray', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should return array of values for parameter with multiple values', () => {

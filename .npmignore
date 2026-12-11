@@ -6,8 +6,9 @@ src/
 
 # Config files
 tsconfig.json
-tsup.config.ts
-.eslintrc*
+tsdown.config.mts
+vitest.config.mts
+.oxlintrc.json
 .prettierrc*
 
 # Development

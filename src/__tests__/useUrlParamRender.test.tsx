@@ -1,16 +1,16 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React, { useCallback } from 'react';
 import { useUrlParam } from '../useUrlParam';
 import { UrlParamsProvider } from '../UrlParamsContext';
 
-// Variables prefixed with 'mock' are accessible in jest.mock factories despite hoisting
-const mockPush = jest.fn<() => Promise<boolean>>().mockResolvedValue(true);
-const mockReplace = jest.fn<() => Promise<boolean>>().mockResolvedValue(true);
+// Variables prefixed with 'mock' are accessible in vi.mock factories despite hoisting
+const mockPush = vi.fn<() => Promise<boolean>>().mockResolvedValue(true);
+const mockReplace = vi.fn<() => Promise<boolean>>().mockResolvedValue(true);
 let mockAsPath = '/';
 
-jest.mock('next/router', () => ({
+vi.mock('next/router', () => ({
   useRouter: () => ({
     isReady: true,
     asPath: mockAsPath,
@@ -19,10 +19,10 @@ jest.mock('next/router', () => ({
   }),
 }));
 
-jest.mock('next/navigation', () => ({
-  usePathname: jest.fn().mockReturnValue('/'),
-  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams()),
-  useRouter: jest.fn().mockReturnValue({}),
+vi.mock('next/navigation', () => ({
+  usePathname: vi.fn().mockReturnValue('/'),
+  useSearchParams: vi.fn().mockReturnValue(new URLSearchParams()),
+  useRouter: vi.fn().mockReturnValue({}),
 }));
 
 const RenderCounter = ({ id, children }: { id: string; children: React.ReactNode }) => {
