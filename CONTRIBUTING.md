@@ -36,9 +36,9 @@ pnpm dev
 
 | Script | Description |
 |---|---|
-| `pnpm build` | Build the library with tsup |
+| `pnpm build` | Build the library with tsdown |
 | `pnpm dev` | Build in watch mode for development |
-| `pnpm lint` | Lint source files with ESLint |
+| `pnpm lint` | Lint source files with oxlint |
 | `pnpm typecheck` | Run TypeScript type checking |
 | `pnpm test` | Run tests in watch mode |
 | `pnpm test:ci` | Run tests once with coverage |

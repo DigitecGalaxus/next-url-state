@@ -1,4 +1,4 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, renderHook, act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useUrlParam } from '../useUrlParam';
@@ -6,20 +6,20 @@ import { UrlParamsProvider } from '../UrlParamsContext';
 import React from 'react';
 
 // Mock next/router
-jest.mock('next/router', () => ({
+vi.mock('next/router', () => ({
   useRouter: () => ({
     isReady: true,
     asPath: '/?name=John&age=25',
-    push: jest.fn<() => Promise<boolean>>().mockResolvedValue(true),
-    replace: jest.fn<() => Promise<boolean>>().mockResolvedValue(true),
+    push: vi.fn<() => Promise<boolean>>().mockResolvedValue(true),
+    replace: vi.fn<() => Promise<boolean>>().mockResolvedValue(true),
   }),
 }));
 
 // Mock next/navigation (should fail to load, triggering Pages Router)
-jest.mock('next/navigation', () => ({
-  usePathname: jest.fn().mockReturnValue('/'),
-  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams()),
-  useRouter: jest.fn().mockReturnValue({}),
+vi.mock('next/navigation', () => ({
+  usePathname: vi.fn().mockReturnValue('/'),
+  useSearchParams: vi.fn().mockReturnValue(new URLSearchParams()),
+  useRouter: vi.fn().mockReturnValue({}),
 }));
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
@@ -28,7 +28,7 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 
 describe('useUrlParam', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should return undefined for non-existent parameter', () => {

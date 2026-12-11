@@ -1,4 +1,4 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import { createAppRouterAdapter } from '../routerAdapters';
 
@@ -6,12 +6,12 @@ type MockRouter = Pick<AppRouterInstance, 'push' | 'replace'>;
 
 describe('createAppRouterAdapter', () => {
   const mockRouter: MockRouter = {
-    push: jest.fn() as MockRouter['push'],
-    replace: jest.fn() as MockRouter['replace'],
+    push: vi.fn() as MockRouter['push'],
+    replace: vi.fn() as MockRouter['replace'],
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     // Reset hash to default
     window.location.hash = '';
   });
@@ -107,7 +107,7 @@ describe('createAppRouterAdapter', () => {
       await adapter.updateUrl('push', { foo: 'bar' }, '/test', '', true);
       expect(mockRouter.push).toHaveBeenCalledWith('/test?foo=bar', { scroll: false });
 
-      jest.clearAllMocks();
+      vi.clearAllMocks();
 
       await adapter.updateUrl('push', { foo: 'bar' }, '/test', '', false);
       expect(mockRouter.push).toHaveBeenCalledWith('/test?foo=bar', { scroll: false });

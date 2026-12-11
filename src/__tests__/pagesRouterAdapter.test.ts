@@ -1,4 +1,4 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { NextRouter } from 'next/router';
 import { createPagesRouterAdapter } from '../routerAdapters';
 
@@ -8,13 +8,13 @@ describe('createPagesRouterAdapter', () => {
   const createMockRouter = (overrides: Partial<MockRouter> = {}): MockRouter => ({
     isReady: true,
     asPath: '/current?existing=param',
-    push: jest.fn<NextRouter['push']>().mockResolvedValue(true),
-    replace: jest.fn<NextRouter['replace']>().mockResolvedValue(true),
+    push: vi.fn<NextRouter['push']>().mockResolvedValue(true),
+    replace: vi.fn<NextRouter['replace']>().mockResolvedValue(true),
     ...overrides,
   });
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should return type "pages"', () => {
@@ -128,7 +128,7 @@ describe('createPagesRouterAdapter', () => {
 
     it('should return the promise from router.push', async () => {
       const mockRouter = createMockRouter({
-        push: jest.fn<NextRouter['push']>().mockResolvedValue(true),
+        push: vi.fn<NextRouter['push']>().mockResolvedValue(true),
       });
       const adapter = createPagesRouterAdapter(mockRouter as NextRouter);
       const result = await adapter.updateUrl('push', {}, '/test', '', false);
@@ -138,7 +138,7 @@ describe('createPagesRouterAdapter', () => {
 
     it('should return the promise from router.replace', async () => {
       const mockRouter = createMockRouter({
-        replace: jest.fn<NextRouter['replace']>().mockResolvedValue(false),
+        replace: vi.fn<NextRouter['replace']>().mockResolvedValue(false),
       });
       const adapter = createPagesRouterAdapter(mockRouter as NextRouter);
       const result = await adapter.updateUrl('replace', {}, '/test', '', false);

@@ -1,26 +1,26 @@
-import { describe, it, expect, jest, beforeEach, afterEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockedFunction } from 'vitest';
 import { render, renderHook, act } from '@testing-library/react';
 import React, { useEffect } from 'react';
 import { useUpdateSearchParams } from '../useUpdateSearchParams';
 import { useRouterAdapter } from '../routerAdapters';
 import type { RouterAdapter } from '../routerAdapters';
 
-jest.mock('../routerAdapters', () => ({
-  useRouterAdapter: jest.fn(),
+vi.mock('../routerAdapters', () => ({
+  useRouterAdapter: vi.fn(),
 }));
 
-const mockUseRouterAdapter = useRouterAdapter as jest.MockedFunction<typeof useRouterAdapter>;
+const mockUseRouterAdapter = useRouterAdapter as MockedFunction<typeof useRouterAdapter>;
 
 const createAdapter = (isReady: boolean): RouterAdapter => ({
   isReady,
   type: 'pages',
-  getCurrentPath: jest.fn(() => '/'),
-  updateUrl: jest.fn<RouterAdapter['updateUrl']>().mockResolvedValue(true),
+  getCurrentPath: vi.fn(() => '/'),
+  updateUrl: vi.fn<RouterAdapter['updateUrl']>().mockResolvedValue(true),
 });
 
 describe('useUpdateSearchParams', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('when router is ready', () => {
@@ -63,7 +63,7 @@ describe('useUpdateSearchParams', () => {
         await result.current('replace', { q: 'test' }, pathRef);
       });
 
-      const [, , , , shallow] = (adapter.updateUrl as jest.MockedFunction<RouterAdapter['updateUrl']>).mock.calls[0];
+      const [, , , , shallow] = (adapter.updateUrl as MockedFunction<RouterAdapter['updateUrl']>).mock.calls[0];
       expect(shallow).toBe(true);
     });
 
@@ -123,7 +123,7 @@ describe('useUpdateSearchParams', () => {
       const adapter = createAdapter(true);
       mockUseRouterAdapter.mockReturnValue(adapter);
 
-      const replaceStateSpy = jest
+      const replaceStateSpy = vi
         .spyOn(window.history, 'replaceState')
         .mockImplementation(() => {});
 
@@ -150,8 +150,8 @@ describe('useUpdateSearchParams', () => {
   });
 
   describe('when router is not ready (History API fallback)', () => {
-    let replaceStateSpy: ReturnType<typeof jest.spyOn>;
-    let pushStateSpy: ReturnType<typeof jest.spyOn>;
+    let replaceStateSpy: ReturnType<typeof vi.spyOn>;
+    let pushStateSpy: ReturnType<typeof vi.spyOn>;
 
     // Mimics the bookkeeping Next.js keeps on history.state. The fallback must
     // preserve it instead of clobbering it with `{}`.
@@ -162,8 +162,8 @@ describe('useUpdateSearchParams', () => {
       // reads back a non-trivial state to forward.
       window.history.replaceState(nextLikeState, '', window.location.href);
 
-      replaceStateSpy = jest.spyOn(window.history, 'replaceState').mockImplementation(() => {});
-      pushStateSpy = jest.spyOn(window.history, 'pushState').mockImplementation(() => {});
+      replaceStateSpy = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {});
+      pushStateSpy = vi.spyOn(window.history, 'pushState').mockImplementation(() => {});
     });
 
     afterEach(() => {
@@ -257,7 +257,7 @@ describe('useUpdateSearchParams', () => {
         '',
         window.location.href
       );
-      replaceStateSpy = jest.spyOn(window.history, 'replaceState').mockImplementation(() => {});
+      replaceStateSpy = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {});
 
       mockUseRouterAdapter.mockReturnValue(createAdapter(false));
 
