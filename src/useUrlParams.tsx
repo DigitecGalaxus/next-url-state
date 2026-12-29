@@ -18,6 +18,63 @@ type GenericUrlParamsString<TKeys extends string> = [TKeys] extends [string]
   : Record<string, string | undefined>;
 
 /**
+ * Returns the params of the given keys and re-renders when one of them changes.
+ *
+ * The params are read while rendering, not copied into a state by an effect: after a
+ * route change such a copy is one render behind `useUrlParam`, so a component using both
+ * would see the new value of one param next to the old value of another.
+ */
+const useFilteredUrlParams = <TKeys extends string, TParams extends object>(
+  keys: TKeys[],
+  filter: (urlParams: NonNullableUrlParams, keys: TKeys[]) => TParams,
+): TParams => {
+  const { urlParams, addParamsCallback } = useContext(UrlParamsContext);
+  const [, triggerRender] = useState({});
+
+  // Keep the object as long as its values are the same, e.g. for dependency arrays
+  const currentRef = useRef<TParams>(undefined);
+  const latest = filter(urlParams.sync, keys);
+  if (!currentRef.current || !hasSameParams(currentRef.current, latest)) {
+    currentRef.current = latest;
+  }
+
+  useEffect(
+    () =>
+      addParamsCallback((_, changedKeys) => {
+        // Subscribe to all params if no specific keys are provided
+        // or to specific keys if they have changed
+        if (keys.length === 0 || keys.some((key) => changedKeys.has(key))) {
+          triggerRender({});
+        }
+      }),
+    [
+      // join keys re-subscribe only if the value of keys changes
+      // use null value not allowed in urls to prevent conflicts with actual key separators
+      keys.join("\0"),
+      addParamsCallback,
+    ],
+  );
+
+  return currentRef.current;
+};
+
+const hasSameParams = (a: object, b: object): boolean => {
+  const entriesOfA = Object.entries(a);
+  return (
+    entriesOfA.length === Object.keys(b).length &&
+    entriesOfA.every(
+      ([key, value]) =>
+        key in b && hasSameValue(value, (b as Record<string, UrlParam>)[key]),
+    )
+  );
+};
+
+const hasSameValue = (a: UrlParam, b: UrlParam): boolean =>
+  Array.isArray(a) && Array.isArray(b)
+    ? a.length === b.length && a.every((value, index) => value === b[index])
+    : a === b;
+
+/**
  * Hook to subscribe to ALL url params or to a subsest of them
  *
  * Any update to SOME or ALL url param will trigger a re-render
@@ -40,34 +97,9 @@ export const useUrlParams = <TKeys extends string>(
     options?: UrlChangeOptions,
   ) => void,
 ] => {
-  const { urlParams, addParamsCallback, setUrlParams } =
-    useContext(UrlParamsContext);
-  const [currentUrlParams, setUrlParamsState] = useState<
-    Readonly<GenericUrlParamsString<TKeys>>
-  >(() => filterByKeys(urlParams.sync, keys));
+  const { setUrlParams } = useContext(UrlParamsContext);
+  const currentUrlParams = useFilteredUrlParams(keys, filterByKeys);
 
-  // Re-seed state when context identity changes (e.g. Pages Router switches
-  // from DUMMY_CONTEXT to real context after router.isReady becomes true).
-  const prevAddParamsCallbackRef = useRef(addParamsCallback);
-
-  useEffect(() => {
-    if (prevAddParamsCallbackRef.current !== addParamsCallback) {
-      prevAddParamsCallbackRef.current = addParamsCallback;
-      setUrlParamsState(filterByKeys(urlParams.sync, keys));
-    }
-    return addParamsCallback((newParams, changedKeys) => {
-      // Subscribe to all params if no specific keys are provided
-      // or to specific keys if they have changed
-      if (keys.length === 0 || keys.some((key) => changedKeys.has(key))) {
-        setUrlParamsState(filterByKeys(newParams, keys));
-      }
-    });
-  }, [
-    // join keys re-subscribe only if the value of keys changes
-    // use null value not allowed in urls to prevent conflicts with actual key separators
-    keys.join("\0"),
-    addParamsCallback,
-  ]);
   return [
     currentUrlParams,
     setUrlParams as (
@@ -113,34 +145,9 @@ export const useUrlParamsArray = <TKeys extends string>(
     options?: UrlChangeOptions,
   ) => void,
 ] => {
-  const { urlParams, addParamsCallback, setUrlParams } =
-    useContext(UrlParamsContext);
-  const [currentUrlParams, setUrlParamsState] = useState<
-    Readonly<GenericUrlParamsArray<TKeys>>
-  >(() => filterByKeysArray(urlParams.sync, keys));
+  const { setUrlParams } = useContext(UrlParamsContext);
+  const currentUrlParams = useFilteredUrlParams(keys, filterByKeysArray);
 
-  // Re-seed state when context identity changes (e.g. Pages Router switches
-  // from DUMMY_CONTEXT to real context after router.isReady becomes true).
-  const prevAddParamsCallbackRef = useRef(addParamsCallback);
-
-  useEffect(() => {
-    if (prevAddParamsCallbackRef.current !== addParamsCallback) {
-      prevAddParamsCallbackRef.current = addParamsCallback;
-      setUrlParamsState(filterByKeysArray(urlParams.sync, keys));
-    }
-    return addParamsCallback((newParams, changedKeys) => {
-      // Subscribe to all params if no specific keys are provided
-      // or to specific keys if they have changed
-      if (keys.length === 0 || keys.some((key) => changedKeys.has(key))) {
-        setUrlParamsState(filterByKeysArray(newParams, keys));
-      }
-    });
-  }, [
-    // join keys re-subscribe only if the value of keys changes
-    // use null value not allowed in urls to prevent conflicts with actual key separators
-    keys.join("\0"),
-    addParamsCallback,
-  ]);
   return [
     currentUrlParams,
     setUrlParams as (
