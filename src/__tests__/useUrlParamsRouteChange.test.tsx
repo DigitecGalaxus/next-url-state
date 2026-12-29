@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render } from '@testing-library/react';
-import React from 'react';
+import { act, render } from '@testing-library/react';
+import React, { useReducer } from 'react';
 import { useUrlParam } from '../useUrlParam';
 import { useUrlParams, useUrlParamsArray } from '../useUrlParams';
 import { UrlParamsProvider } from '../UrlParamsContext';
@@ -91,5 +91,42 @@ describe('route change, such as browser back', () => {
     for (const value of after) {
       expect(value).toBe(before);
     }
+  });
+
+  it.each([
+    ['useUrlParams', () => Object.keys(useUrlParams()[0])],
+    ['useUrlParamsArray', () => Object.keys(useUrlParamsArray()[0])],
+  ])('returns a param that %s without keys did not have before', (_, useValue) => {
+    const { after } = renderAndNavigate(useValue, '/?page=1', '/?page=1&tag=a');
+
+    expect(after.at(-1)).toEqual(['page', 'tag']);
+  });
+
+  // React calls the component for the no-op update, but throws that render away
+  it.each([
+    ['useUrlParams', () => useUrlParams(['plan'])[0].plan],
+    ['useUrlParamsArray', () => useUrlParamsArray(['plan'])[0].plan.join()],
+  ])('updates a memoised component using %s after a discarded render', (_, useValue) => {
+    let dispatchNoop: () => void = () => {};
+    const Memoised = React.memo(() => {
+      const plan = useValue();
+      [, dispatchNoop] = useReducer((state: number) => state, 0);
+      return <div>{plan}</div>;
+    });
+    const App = () => (
+      <UrlParamsProvider>
+        <Memoised />
+      </UrlParamsProvider>
+    );
+
+    mockAsPath = '/?plan=cable';
+    const { rerender, container } = render(<App />);
+    mockAsPath = '/?plan=fiber';
+    act(() => {
+      dispatchNoop();
+      rerender(<App />);
+    });
+
+    expect(container).toHaveTextContent('fiber');
   });
 });

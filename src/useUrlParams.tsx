@@ -40,12 +40,10 @@ const useFilteredUrlParams = <TKeys extends string, TParams extends object>(
 
   useEffect(
     () =>
-      addParamsCallback((newParams) => {
-        // A route change has usually rendered the new values already
-        if (
-          !currentRef.current ||
-          !hasSameParams(currentRef.current, filter(newParams, keys))
-        ) {
+      addParamsCallback((_, changedKeys) => {
+        // Subscribe to all params if no specific keys are provided
+        // or to specific keys if they have changed
+        if (keys.length === 0 || keys.some((key) => changedKeys.has(key))) {
           triggerRender({});
         }
       }),
